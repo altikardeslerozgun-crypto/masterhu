@@ -11,7 +11,7 @@ const LS={g:k=>{ try{ return localStorage.getItem(k)||''; }catch(_){ return ''; 
 const LISA=(()=>{ try{ const k=el('lisana'), t=k&&k.textContent.trim(); const o=t?JSON.parse(t):null; return o&&o.e&&o.m&&o.yer?o:null; }catch(_){ return null; } })();
 const LKH="ABCDEFGHJKMNPQRSTUVWXYZ23456789",lisDuz=s=>String(s||"").toLocaleUpperCase("en").replace(/İ/g,"I").replace(/[^A-Z0-9]/g,""),lb8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),lenc=s=>new TextEncoder().encode(s);
 async function lisTur(kod){const k=await crypto.subtle.importKey("raw",lenc(lisDuz(kod)),"HKDF",false,["deriveBits","deriveKey"]),h=i=>({name:"HKDF",hash:"SHA-256",salt:lenc("masterhu-lisans"),info:lenc(i)});const b=new Uint8Array(await crypto.subtle.deriveBits(h("kimlik"),k,128));return{id:[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),k:await crypto.subtle.deriveKey(h("anahtar"),k,{name:"AES-GCM",length:256},false,["decrypt"])}}
-async function lisAc(kod,l){const{id,k}=await lisTur(kod),s=l&&Object.hasOwn(l,id)?l[id]:"";if(!s)return null;try{const[a,b]=s.split(".");return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:lb8(a)},k,lb8(b))))}catch(_){return null}}
+async function lisAc(kod,l){const{id,k}=await lisTur(kod),s=l&&Object.prototype.hasOwnProperty.call(l,id)?l[id]:"";if(!s)return null;try{const[a,b]=s.split(".");return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:lb8(a)},k,lb8(b))))}catch(_){return null}}
 const lisDogru=o=>{try{const m=lenc("MASTERHU-LISANS-1\n"+o.p);return KRP.ed25519.verify(lb8(o.e),m,lb8(LISA.e))&&KRP.ml_dsa65.verify(lb8(o.m),m,lb8(LISA.m))}catch(_){return false}};
 /* 1 geçerli, 0 geçersiz, -1 süresi bitmiş, -2 kapatılmış */
 const lisHal=o=>{ if(!LISA||!o||!lisDogru(o)) return 0; const p=JSON.parse(o.p); return p.iptal?-2:p.bit&&new Date(p.bit+"T23:59:59")<new Date()?-1:1; };
@@ -79,7 +79,10 @@ window.premiumAnahtarIsteY=pencere;
 window.anahtarCikisY=()=>{ LS.d(LSA); GECERLI=null; yenile(); };
 // --- bağlantıyla gelen lisans: ...#lisans=KOD ---
 (function(){ const m=(location.hash||'').match(/(?:^#|&)lisans=([\w-]+)/); if(!m) return;
-  try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
+  /* iPhone ve iPad'de adres olduğu gibi kalır: Ana Ekrana eklenince lisans da birlikte gider */
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!ios) try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
+  if(GECERLI&&lisOku().kod===lisDuz(m[1])) return;
   dene(m[1],()=>{}).then(ok=>{ if(ok){ acildi(); yenile(); } else pencere(); }); })();
 // --- Premium'a götüren düğmeler: lisans yoksa önce lisans sor ---
 const KAPI='[data-girtur="premium"],#premBir,#premFirma,#prAcY';

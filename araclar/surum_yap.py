@@ -38,7 +38,7 @@ def main():
     if not re.match(r"(?is)\s*<!doctype html>", kaynak):
         sys.exit("Kaynak bir HTML dosyası değil.")
 
-    s = kaynak
+    s, _ = blok_sil(kaynak, r'<script id="uyumJs">')
     yerler = []
     for d in [r'<script type="application/json" id="lisana">', r'<script id="krpJs">', r'<script id="lisJsY">', r'<script id="anhJsY">']:
         s, y = blok_sil(s, d)
@@ -63,7 +63,7 @@ def main():
     ek = ('<script type="application/json" id="lisana"></script>\n'
           '<script id="krpJs">' + krp + '</script>\n' + modul.strip() + "\n")
     s = s[:ek_yer] + ek + s[ek_yer:]
-    s = re.sub(r"<title>[^<]*</title>", "<title>Masterhu</title>", s, count=1)
+    s = re.sub(r"<title>[^<]*</title>", lambda _: "<title>Masterhu</title>" + ('<script id="uyumJs">' + (KOK / "araclar" / "uyum.js").read_text(encoding="utf8").strip() + "</script>"), s, count=1)
 
     (KOK / "Masterhu.html").write_text(s, encoding="utf8")
 
