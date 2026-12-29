@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3F1EC">
 <title>Masterhu</title><script id="uyumJs">(()=>{var h=Uint8Array,D=Uint16Array,gr=Int32Array,nr=new h([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),er=new h([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),yr=new h([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),ir=function(r,t){for(var n=new D(31),e=0;e<31;++e)n[e]=t+=1<<r[e-1];for(var i=new gr(n[30]),e=1;e<30;++e)for(var f=n[e];f<n[e+1];++f)i[f]=f-n[e]<<5|e;return{b:n,r:i}},ar=ir(nr,2),or=ar.b,wr=ar.r;or[28]=258,wr[258]=28;var sr=ir(er,0),mr=sr.b,Br=sr.r,W=new D(32768);for(o=0;o<32768;++o)y=(o&43690)>>1|(o&21845)<<1,y=(y&52428)>>2|(y&13107)<<2,y=(y&61680)>>4|(y&3855)<<4,W[o]=((y&65280)>>8|(y&255)<<8)>>1;var y,o,I=(function(r,t,n){for(var e=r.length,i=0,f=new D(t);i<e;++i)r[i]&&++f[r[i]-1];var w=new D(t);for(i=1;i<t;++i)w[i]=w[i-1]+f[i-1]<<1;var p;if(n){p=new D(1<<t);var z=15-t;for(i=0;i<e;++i)if(r[i])for(var A=i<<4|r[i],g=t-r[i],a=w[r[i]-1]++<<g,s=a|(1<<g)-1;a<=s;++a)p[W[a]>>z]=A}else for(p=new D(e),i=0;i<e;++i)r[i]&&(p[i]=W[w[r[i]-1]++]>>15-r[i]);return p}),B=new h(288);for(o=0;o<144;++o)B[o]=8;var o;for(o=144;o<256;++o)B[o]=9;var o;for(o=256;o<280;++o)B[o]=7;var o;for(o=280;o<288;++o)B[o]=8;var o,fr=new h(32);for(o=0;o<32;++o)fr[o]=5;var o;var xr=I(B,9,1);var zr=I(fr,5,1),R=function(r){for(var t=r[0],n=1;n<r.length;++n)r[n]>t&&(t=r[n]);return t},v=function(r,t,n){var e=t/8|0;return(r[e]|r[e+1]<<8)>>(t&7)&n},N=function(r,t){var n=t/8|0;return(r[n]|r[n+1]<<8|r[n+2]<<16)>>(t&7)},Ar=function(r){return(r+7)/8|0},Mr=function(r,t,n){return(t==null||t<0)&&(t=0),(n==null||n>r.length)&&(n=r.length),new h(r.subarray(t,n))};var Sr=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","invalid extra field","date not in range 1980-2099","filename too long","stream finishing","invalid zip data","comment too long"],c=function(r,t,n){var e=new Error(t||Sr[r]);if(e.code=r,Error.captureStackTrace&&Error.captureStackTrace(e,c),!n)throw e;return e},Dr=function(r,t,n,e){var i=r.length,f=e?e.length:0,w=i*8,p=!n,z=t.i,A=p||z!=2,g=t.f||0,a=t.p||0,s=t.b||0,m=t.l,E=t.d,U=t.m,T=t.n;if(!i||g&&!m)return p?new h(0):n.subarray(0,t.b||0);p&&(n=new h(i*3));var O=function(_){var rr=n.length;if(_>rr){var tr=new h(Math.max(rr*2,_));tr.set(n),n=tr}};do{if(!m){g=v(r,a,1);var Z=v(r,a+1,3);if(a+=3,Z)if(Z==1)m=xr,E=zr,U=9,T=5;else if(Z==2){var $=v(r,a,31)+257,V=v(r,a+10,15)+4,Y=$+v(r,a+5,31)+1;a+=14;for(var C=new h(Y),j=new h(19),u=0;u<V;++u)j[yr[u]]=v(r,a+u*3,7);a+=V*3;for(var J=R(j),ur=(1<<J)-1,lr=I(j,J,1),u=0;u<Y;){var K=lr[v(r,a,ur)];a+=K&15;var l=K>>4;if(l<16)C[u++]=l;else{var M=0,d=0;for(l==16?(d=3+v(r,a,3),a+=2,M=C[u-1]):l==17?(d=3+v(r,a,7),a+=3):l==18&&(d=11+v(r,a,127),a+=7);d--;)C[u++]=M}}var Q=C.subarray(0,$),x=C.subarray($);U=R(Q),T=R(x),m=I(Q,U,1),E=I(x,T,1)}else c(1);else{var l=Ar(a)+4,q=r[l-4]|r[l-3]<<8,G=l+q;if(G>i){z&&c(0);break}A&&O(s+q),n.set(r.subarray(l,Math.min(G,l+n.length-s)),s),t.b=s+=q,t.p=a=G*8,t.f=g;continue}if(a>w){z&&c(0);break}}A&&O(s+131072);for(var vr=(1<<U)-1,cr=(1<<T)-1,L=a;;L=a){var M=m[N(r,a)&vr],S=M>>4;if(a+=M&15,a>w){z&&c(0);break}if(M||c(2),S<256)n[s++]=S;else if(S==256){L=a,m=null;break}else{var X=S-254;if(S>264){var u=S-257,F=nr[u];X=v(r,a,(1<<F)-1)+or[u],a+=F}var H=E[N(r,a)&cr],P=H>>4;H||c(3),a+=H&15;var x=mr[P];if(P>3){var F=er[P];x+=N(r,a)&(1<<F)-1,a+=F}if(a>w){z&&c(0);break}A&&O(s+131072);var k=s+X;if(s<x){var b=f-x,pr=Math.min(x,k);for(b+s<0&&c(3);s<pr;++s)n[s]=e[b+s]}for(;s<k;++s)n[s]=n[s-x]}}t.l=m,t.p=L,t.b=s,t.f=g,m&&(g=1,t.m=U,t.d=E,t.n=T)}while(!g&&(A||s<n.length));return s!=n.length&&p?Mr(n,0,s):n.subarray(0,s)};var Ur=new h(0);var Tr=function(r){(r[0]!=31||r[1]!=139||r[2]!=8)&&c(6,"invalid gzip data");var t=r[3],n=10;t&4&&(n+=(r[10]|r[11]<<8)+2);for(var e=(t>>3&1)+(t>>4&1);e>0;e-=!r[n++]);return n+(t&2)},Cr=function(r){var t=r.length;return(r[t-4]|r[t-3]<<8|r[t-2]<<16|r[t-1]<<24)>>>0};function hr(r,t){var n=Tr(r),e=r.length-n-8,i=Cr(r);return(e<0||i>e*1032)&&c(6,"invalid gzip data"),Dr(r.subarray(n,-8),{i:2},t&&t.out||new h(i),t&&t.dictionary)}var Fr=typeof TextDecoder<"u"&&new TextDecoder,Ir=0;try{Fr.decode(Ur,{stream:!0}),Ir=1}catch{}typeof window.DecompressionStream>"u"&&(window.DecompressionStream=class{constructor(r){if(r!=="gzip")throw new TypeError("desteklenmiyor");let t=[],n;this.readable=new ReadableStream({start(e){n=e}}),this.writable=new WritableStream({write(e){t.push(e instanceof Uint8Array?e:new Uint8Array(e))},close(){let e=0;t.forEach(f=>{e+=f.length});let i=new Uint8Array(e);e=0,t.forEach(f=>{i.set(f,e),e+=f.length});try{n.enqueue(hr(i)),n.close()}catch(f){n.error(f)}},abort(e){n.error(e)}})}});if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("importmap"))){let r=document.createElement("script");r.async=!0,r.src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js",document.head.appendChild(r)}})();
-/* Lisans denetlenene kadar programın hiçbir yeri görünmez ve kullanılamaz; kilidi lisans bölümü açar. */
-(function(){ var s=document.createElement('style'); s.textContent='html.mhK body>*:not(#anhY){display:none!important}html.mhK{background:#F3F1EC!important}'; document.head.appendChild(s); document.documentElement.classList.add('mhK'); })();
 /* Eski önizleme sürümünün açtığı örnek hesapları siler; kişinin kendi hesabına, projelerine ve tekliflerine dokunmaz. */
 (function(){ try{
   var on=/^onizleme(-[a-z]+)?@masterhu$/, L=localStorage, oku=function(k){ try{ return JSON.parse(L.getItem(k)); }catch(_){ return null; } };
@@ -7759,7 +7757,7 @@ const doluY=n=>'Bu lisans '+n+' cihazda açılmış, cihaz hakkı doldu. Yeni bi
 const agY=()=>navigator.onLine===false?'İnternet bağlantısı yok. Bağlanıp yeniden deneyin.':'Lisans alınamadı. İnternet açıksa birkaç dakika sonra yeniden deneyin.';
 // kayıtlı lisans: hemen doğrulanır, günde bir kez arkadan yenilenir (uzatma ya da kapatma böyle gelir)
 (function(){ const e=lisOku(); if(!e.o) return; const h=lisHal(e.o); if(h===1) GECERLI=kim(e.o);
-  if(LISA&&e.kod&&(h!==0)&&(Date.now()-(e.z||0)>864e5||Date.now()<(e.z||0))) lisGetir(e.kod).then(o=>{ const y=o?lisHal(o):0; const once=!!GECERLI; GECERLI=y===1?kim(o):null; if(!GECERLI){ kilitle(); const m=el('anhH'); if(m) m.textContent=MSJ[y]||MSJ[0]; } yenile(); }).catch(()=>{}); })();
+  if(LISA&&e.kod&&(h!==0)&&(Date.now()-(e.z||0)>864e5||Date.now()<(e.z||0))) lisGetir(e.kod).then(o=>{ const y=o?lisHal(o):0; const once=!!GECERLI; GECERLI=y===1?kim(o):null; if(once&&!GECERLI){ try{ toast(MSJ[y]||MSJ[0]); }catch(_){} } yenile(); }).catch(()=>{}); })();
 window.premiumAnahtarY=()=>!!GECERLI;
 window.lisansBilgiY=()=>GECERLI?{ad:GECERLI.ad,bit:GECERLI.bit||''}:null;
 // --- Premium'u yalnız lisans açar: lisans varsa hesap Premium'dur, yoksa ücretsizdir; eski deneme günü sayılmaz ---
@@ -7767,7 +7765,9 @@ const hesap=()=>{ try{ return aktifHesap(); }catch(_){ return null; } };
 if(typeof rolY==='function'){ rolY=function(){ return hesap()?(GECERLI?'firma':'bireysel'):'misafir'; }; }
 if(typeof premGunY==='function'){ premGunY=function(){ return null; }; }
 if(typeof premiumAcY==='function'){ const _ac=premiumAcY; premiumAcY=function(){ if(!GECERLI) return pencere(()=>premiumAcY()); if(!hesap()) return _ac(); try{ toast('Premium açık.'); git('profil'); }catch(_){} }; }
-const acildi=()=>{ try{ toast('Lisans alındı'+(GECERLI.ad?' · '+GECERLI.ad:'')+(hesap()?'':'. Şimdi hesabınızı açın.')); }catch(_){} };
+// hesabı olmayan kişi Premium'a basınca ana sayfaya atılmaz: önce kod, sonra hesap sorulur
+if(typeof git==='function'){ const _git=git; git=function(x,o){ if(x==='premium'&&!hesap()) return GECERLI?_git('giris'):pencere(()=>_git('giris')); return _git(x,o); }; }
+const acildi=()=>{ try{ toast(hesap()?'Premium açıldı'+(GECERLI.ad?' · '+GECERLI.ad:''):'Lisans alındı. Premium için hesabınızı açın.'); }catch(_){} };
 // --- lisans penceresi ---
 async function dene(kod,yaz){ const g=lisDuz(kod); if(!LISA){ yaz('Bu dosyada lisans düzeni daha kurulmadı.'); return false; }
   if(!(window.crypto&&crypto.subtle)){ yaz('Bu görüntüleyici lisansı açamıyor. Dosyayı Chrome ya da Safari ile açın.'); return false; }
@@ -7776,11 +7776,11 @@ async function dene(kod,yaz){ const g=lisDuz(kod); if(!LISA){ yaz('Bu dosyada li
   try{ const o=await lisGetir(g), h=o?lisHal(o):0; if(h===1){ GECERLI=kim(o); return true; } yaz(MSJ[h]||MSJ[0]); }
   catch(x){ yaz(x&&x.dolu?doluY(x.dolu):agY()); }
   return false; }
-function pencere(sonra,kilit){ if(el('anhY')) el('anhY').remove(); const d=document.createElement('div'); d.id='anhY'; if(kilit){ d.dataset.kilit='1'; d.style.cssText='background:#F3F1EC!important;z-index:2147483000!important'; }
-  d.innerHTML='<div class="k"><div class="lgo"><div class="wmA">Master<i>hu</i></div><svg class="cet" viewBox="0 0 240 16" fill="none" stroke="#F07033" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 14.5H238"/><path d="M2.0 14V2"/><path d="M12.6 14V8"/><path d="M23.2 14V8"/><path d="M33.8 14V8"/><path d="M44.4 14V8"/><path d="M55.0 14V2"/><path d="M65.6 14V8"/><path d="M76.2 14V8"/><path d="M86.8 14V8"/><path d="M97.4 14V8"/><path d="M108.0 14V2"/><path d="M118.6 14V8"/><path d="M129.2 14V8"/><path d="M139.8 14V8"/><path d="M150.4 14V8"/><path d="M161.0 14V2"/><path d="M171.6 14V8"/><path d="M182.2 14V8"/><path d="M192.8 14V8"/><path d="M203.4 14V8"/><path d="M214.0 14V2"/><path d="M224.6 14V8"/><path d="M235.2 14V8"/></svg></div><h2>Lisans kodu</h2><p>'+(kilit?'Programı açmak için size verilen lisans kodunu yazın.':'Masterhu\'dan aldığınız lisans kodunu yazın. Premium bu cihazda açılır.')+'</p>'
+function pencere(sonra){ if(el('anhY')) el('anhY').remove(); const d=document.createElement('div'); d.id='anhY';
+  d.innerHTML='<div class="k"><div class="lgo"><div class="wmA">Master<i>hu</i></div><svg class="cet" viewBox="0 0 240 16" fill="none" stroke="#F07033" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 14.5H238"/><path d="M2.0 14V2"/><path d="M12.6 14V8"/><path d="M23.2 14V8"/><path d="M33.8 14V8"/><path d="M44.4 14V8"/><path d="M55.0 14V2"/><path d="M65.6 14V8"/><path d="M76.2 14V8"/><path d="M86.8 14V8"/><path d="M97.4 14V8"/><path d="M108.0 14V2"/><path d="M118.6 14V8"/><path d="M129.2 14V8"/><path d="M139.8 14V8"/><path d="M150.4 14V8"/><path d="M161.0 14V2"/><path d="M171.6 14V8"/><path d="M182.2 14V8"/><path d="M192.8 14V8"/><path d="M203.4 14V8"/><path d="M214.0 14V2"/><path d="M224.6 14V8"/><path d="M235.2 14V8"/></svg></div><h2>Lisans kodu</h2><p>Masterhu\'dan aldığınız lisans kodunu yazın. Premium bu cihazda açılır.</p>'
    +'<button class="nv" id="anhN"><span class="ni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="nt"><b>Premium\'da neler var?</b><small>Tüm Premium özelliklerini inceleyin</small></span><span class="no">›</span></button>'
    +'<textarea id="anhG" rows="2" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lisans kodu"></textarea>'
-   +'<button id="anhB">'+(kilit?'Programı aç':'Premium\'u aç')+'</button><button class="v" id="anhV"'+(kilit?' hidden style="display:none!important"':'')+'>Vazgeç</button>'
+   +'<button id="anhB">Premium\'u aç</button><button class="v" id="anhV">Vazgeç</button>'
    +'<div class="ck"><span>Lisansınız yok mu?</span><button class="wa" id="anhCW">E-posta ile lisans isteyin</button></div><div class="h" id="anhH" role="alert"></div></div>';
   document.body.appendChild(d);
   const sakli=lisOku().kod; if(sakli) el('anhG').value=sakli.replace(/(.{5})(?=.)/g,'$1-');
@@ -7788,8 +7788,8 @@ function pencere(sonra,kilit){ if(el('anhY')) el('anhY').remove(); const d=docum
   bagla=()=>{
   el('anhB').onclick=async()=>{ const b=el('anhB'); if(b.disabled) return; b.disabled=true;
     const ok=await dene(el('anhG').value,t=>{ const h=el('anhH'); if(h) h.textContent=t; }); b.disabled=false;
-    if(ok){ d.remove(); kilitAc(); acildi(); if(sonra) sonra(); else yenile(); } };
-  el('anhV').onclick=()=>d.remove(); d.onclick=e=>{ if(e.target===d&&!kilit) d.remove(); };
+    if(ok){ d.remove(); acildi(); if(sonra) sonra(); else yenile(); } };
+  el('anhV').onclick=()=>d.remove(); d.onclick=e=>{ if(e.target===d) d.remove(); };
   el('anhCW').onclick=()=>{ const u='mailto:'+encodeURIComponent(window.MASTERHU_EPOSTA||'')+'?subject='+encodeURIComponent('Masterhu lisans talebi')+'&body='+encodeURIComponent('Merhaba,\n\nMasterhu Premium için lisans kodu istiyorum.\n\nAd soyad / firma:\nTelefon:\n'); let w=null; try{ w=window.open(u,'_blank'); }catch(_){ } if(!w) location.href=u; };
   el('anhN').onclick=()=>{ const k=d.querySelector('.k'); if(!k) return; const eski=k.innerHTML, T=(b,s)=>'<div class="ns"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>'+b+'</b><small>'+s+'</small></div></div>';
     k.innerHTML='<div class="lgo"><div class="wmA">Master<i>hu</i></div>'+(d.querySelector('.cet')?d.querySelector('.cet').outerHTML:'')+'</div><h2>Premium\'da neler var?</h2><p>Premium üyelikle aşağıdaki özelliklerin tamamı kullanıma açılır.</p><div class="nl">'
@@ -7800,13 +7800,9 @@ function pencere(sonra,kilit){ if(el('anhY')) el('anhY').remove(); const d=docum
   bagla();
 }
 window.premiumAnahtarIsteY=pencere;
-window.anahtarCikisY=()=>{ LS.d(LSA); GECERLI=null; yenile(); kilitle(); };
+window.anahtarCikisY=()=>{ LS.d(LSA); GECERLI=null; yenile(); };
 // --- eski bağlantılardaki kod kendiliğinden kullanılmaz; adresten silinir, kodu kişi yazar ---
 if(/(?:^#|&)lisans=/.test(location.hash||'')) try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
-// --- kilit: geçerli lisans yoksa program açılmaz, yalnız kod ekranı görünür ---
-function kilitle(){ if(GECERLI) return; document.documentElement.classList.add('mhK'); if(!el('anhY')||!el('anhY').dataset.kilit) pencere(null,true); }
-function kilitAc(){ document.documentElement.classList.remove('mhK'); }
-if(GECERLI) kilitAc(); else kilitle();
 // --- Premium'a götüren düğmeler: lisans yoksa önce lisans sor ---
 const KAPI='[data-girtur="premium"],#premBir,#premFirma,#prAcY';
 let gecis=false;
@@ -7815,7 +7811,7 @@ window.addEventListener('click',e=>{ if(gecis||GECERLI) return; const b=e.target
   pencere(()=>{ gecis=true; try{ if(document.contains(b)) b.click(); else yenile(); }finally{ gecis=false; } }); },true);
 yenile();
 /* ---------- güncelleme: program internete bağlanınca GitHub'daki sürüme bakar. Kayıtlara dokunmaz ---------- */
-const SURUM=/*SURUM*/2026123001;
+const SURUM=/*SURUM*/2026123003;
 window.MASTERHU_SURUM=SURUM;
 function gunSerit(m,dt,f){ let k=el('gunY'); if(k) k.remove(); k=document.createElement('div'); k.id='gunY'; k.setAttribute('role','status');
   k.style.cssText='position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:99999;background:#0E1550;color:#fff;padding:10px 12px 10px 16px;border-radius:16px;box-shadow:0 10px 30px rgba(14,21,80,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:94vw;font:600 15px/1.35 Inter,system-ui,sans-serif';
@@ -7837,6 +7833,12 @@ async function gunBak(){ try{
 }catch(_){} }
 setTimeout(gunBak,4000); setInterval(gunBak,6*36e5);
 })();</script>
+
+
+
+
+
+
 
 
 
