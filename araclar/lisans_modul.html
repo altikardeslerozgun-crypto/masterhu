@@ -15,7 +15,8 @@ async function lisAc(kod,l){const{id,k}=await lisTur(kod),s=l&&Object.prototype.
 const lisDogru=o=>{try{const m=lenc("MASTERHU-LISANS-1\n"+o.p);return KRP.ed25519.verify(lb8(o.e),m,lb8(LISA.e))&&KRP.ml_dsa65.verify(lb8(o.m),m,lb8(LISA.m))}catch(_){return false}};
 /* 1 geçerli, 0 geçersiz, -1 süresi bitmiş, -2 kapatılmış */
 const lisHal=o=>{ if(!LISA||!o||!lisDogru(o)) return 0; const p=JSON.parse(o.p); return p.iptal?-2:p.bit&&new Date(p.bit+"T23:59:59")<new Date()?-1:1; };
-const LSA='masterhu_lisans', lisOku=()=>{ try{ return JSON.parse(LS.g(LSA)||'null')||{}; }catch(_){ return {}; } };
+LS.d('masterhu_lisans'); /* bağlantıyla kendiliğinden alınmış eski kayıt; kod bir kez elle yazılır */
+const LSA='masterhu_lisans_2', lisOku=()=>{ try{ return JSON.parse(LS.g(LSA)||'null')||{}; }catch(_){ return {}; } };
 const cihaz=()=>{ let c=LS.g('masterhu_cihaz_no'); if(!/^[0-9a-f]{32}$/.test(c)){ c=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''); LS.s('masterhu_cihaz_no',c); } return c; };
 /* yeni cihazda lisans ilk kez alınırken sayaca sorulur; hak doluysa lisans bu cihaza yazılmaz */
 async function lisSay(kod){ if(!LISA.say) return true; const tur=window.MasterFitAPK?'android':'tarayici'; let r;
@@ -35,7 +36,7 @@ const doluY=n=>'Bu lisans '+n+' cihazda açılmış, cihaz hakkı doldu. Yeni bi
 const agY=()=>navigator.onLine===false?'İnternet bağlantısı yok. Bağlanıp yeniden deneyin.':'Lisans alınamadı. İnternet açıksa birkaç dakika sonra yeniden deneyin.';
 // kayıtlı lisans: hemen doğrulanır, günde bir kez arkadan yenilenir (uzatma ya da kapatma böyle gelir)
 (function(){ const e=lisOku(); if(!e.o) return; const h=lisHal(e.o); if(h===1) GECERLI=kim(e.o);
-  if(LISA&&e.kod&&(h!==0)&&(Date.now()-(e.z||0)>864e5||Date.now()<(e.z||0))) lisGetir(e.kod).then(o=>{ const y=o?lisHal(o):0; const once=!!GECERLI; GECERLI=y===1?kim(o):null; if(once&&!GECERLI){ try{ toast(MSJ[y]||MSJ[0]); }catch(_){} } yenile(); }).catch(()=>{}); })();
+  if(LISA&&e.kod&&(h!==0)&&(Date.now()-(e.z||0)>864e5||Date.now()<(e.z||0))) lisGetir(e.kod).then(o=>{ const y=o?lisHal(o):0; const once=!!GECERLI; GECERLI=y===1?kim(o):null; if(!GECERLI){ kilitle(); const m=el('anhH'); if(m) m.textContent=MSJ[y]||MSJ[0]; } yenile(); }).catch(()=>{}); })();
 window.premiumAnahtarY=()=>!!GECERLI;
 window.lisansBilgiY=()=>GECERLI?{ad:GECERLI.ad,bit:GECERLI.bit||''}:null;
 // --- Premium'u yalnız lisans açar: lisans varsa hesap Premium'dur, yoksa ücretsizdir; eski deneme günü sayılmaz ---
@@ -43,7 +44,7 @@ const hesap=()=>{ try{ return aktifHesap(); }catch(_){ return null; } };
 if(typeof rolY==='function'){ rolY=function(){ return hesap()?(GECERLI?'firma':'bireysel'):'misafir'; }; }
 if(typeof premGunY==='function'){ premGunY=function(){ return null; }; }
 if(typeof premiumAcY==='function'){ const _ac=premiumAcY; premiumAcY=function(){ if(!GECERLI) return pencere(()=>premiumAcY()); if(!hesap()) return _ac(); try{ toast('Premium açık.'); git('profil'); }catch(_){} }; }
-const acildi=()=>{ try{ toast(hesap()?'Premium açıldı'+(GECERLI.ad?' · '+GECERLI.ad:''):'Lisans alındı. Premium için hesabınızı açın.'); }catch(_){} };
+const acildi=()=>{ try{ toast('Lisans alındı'+(GECERLI.ad?' · '+GECERLI.ad:'')+(hesap()?'':'. Şimdi hesabınızı açın.')); }catch(_){} };
 // --- lisans penceresi ---
 async function dene(kod,yaz){ const g=lisDuz(kod); if(!LISA){ yaz('Bu dosyada lisans düzeni daha kurulmadı.'); return false; }
   if(!(window.crypto&&crypto.subtle)){ yaz('Bu görüntüleyici lisansı açamıyor. Dosyayı Chrome ya da Safari ile açın.'); return false; }
@@ -52,11 +53,11 @@ async function dene(kod,yaz){ const g=lisDuz(kod); if(!LISA){ yaz('Bu dosyada li
   try{ const o=await lisGetir(g), h=o?lisHal(o):0; if(h===1){ GECERLI=kim(o); return true; } yaz(MSJ[h]||MSJ[0]); }
   catch(x){ yaz(x&&x.dolu?doluY(x.dolu):agY()); }
   return false; }
-function pencere(sonra){ if(el('anhY')) el('anhY').remove(); const d=document.createElement('div'); d.id='anhY';
-  d.innerHTML='<div class="k"><div class="lgo"><div class="wmA">Master<i>hu</i></div><svg class="cet" viewBox="0 0 240 16" fill="none" stroke="#F07033" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 14.5H238"/><path d="M2.0 14V2"/><path d="M12.6 14V8"/><path d="M23.2 14V8"/><path d="M33.8 14V8"/><path d="M44.4 14V8"/><path d="M55.0 14V2"/><path d="M65.6 14V8"/><path d="M76.2 14V8"/><path d="M86.8 14V8"/><path d="M97.4 14V8"/><path d="M108.0 14V2"/><path d="M118.6 14V8"/><path d="M129.2 14V8"/><path d="M139.8 14V8"/><path d="M150.4 14V8"/><path d="M161.0 14V2"/><path d="M171.6 14V8"/><path d="M182.2 14V8"/><path d="M192.8 14V8"/><path d="M203.4 14V8"/><path d="M214.0 14V2"/><path d="M224.6 14V8"/><path d="M235.2 14V8"/></svg></div><h2>Lisans kodu</h2><p>Masterhu\'dan aldığınız lisans kodunu yazın. Premium bu cihazda açılır.</p>'
+function pencere(sonra,kilit){ if(el('anhY')) el('anhY').remove(); const d=document.createElement('div'); d.id='anhY'; if(kilit){ d.dataset.kilit='1'; d.style.cssText='background:#F3F1EC!important;z-index:2147483000!important'; }
+  d.innerHTML='<div class="k"><div class="lgo"><div class="wmA">Master<i>hu</i></div><svg class="cet" viewBox="0 0 240 16" fill="none" stroke="#F07033" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 14.5H238"/><path d="M2.0 14V2"/><path d="M12.6 14V8"/><path d="M23.2 14V8"/><path d="M33.8 14V8"/><path d="M44.4 14V8"/><path d="M55.0 14V2"/><path d="M65.6 14V8"/><path d="M76.2 14V8"/><path d="M86.8 14V8"/><path d="M97.4 14V8"/><path d="M108.0 14V2"/><path d="M118.6 14V8"/><path d="M129.2 14V8"/><path d="M139.8 14V8"/><path d="M150.4 14V8"/><path d="M161.0 14V2"/><path d="M171.6 14V8"/><path d="M182.2 14V8"/><path d="M192.8 14V8"/><path d="M203.4 14V8"/><path d="M214.0 14V2"/><path d="M224.6 14V8"/><path d="M235.2 14V8"/></svg></div><h2>Lisans kodu</h2><p>'+(kilit?'Programı açmak için size verilen lisans kodunu yazın.':'Masterhu\'dan aldığınız lisans kodunu yazın. Premium bu cihazda açılır.')+'</p>'
    +'<button class="nv" id="anhN"><span class="ni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="nt"><b>Premium\'da neler var?</b><small>Tüm Premium özelliklerini inceleyin</small></span><span class="no">›</span></button>'
    +'<textarea id="anhG" rows="2" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lisans kodu"></textarea>'
-   +'<button id="anhB">Premium\'u aç</button><button class="v" id="anhV">Vazgeç</button>'
+   +'<button id="anhB">'+(kilit?'Programı aç':'Premium\'u aç')+'</button><button class="v" id="anhV"'+(kilit?' hidden style="display:none!important"':'')+'>Vazgeç</button>'
    +'<div class="ck"><span>Lisansınız yok mu?</span><button class="wa" id="anhCW">E-posta ile lisans isteyin</button></div><div class="h" id="anhH" role="alert"></div></div>';
   document.body.appendChild(d);
   const sakli=lisOku().kod; if(sakli) el('anhG').value=sakli.replace(/(.{5})(?=.)/g,'$1-');
@@ -64,8 +65,8 @@ function pencere(sonra){ if(el('anhY')) el('anhY').remove(); const d=document.cr
   bagla=()=>{
   el('anhB').onclick=async()=>{ const b=el('anhB'); if(b.disabled) return; b.disabled=true;
     const ok=await dene(el('anhG').value,t=>{ const h=el('anhH'); if(h) h.textContent=t; }); b.disabled=false;
-    if(ok){ d.remove(); acildi(); if(sonra) sonra(); else yenile(); } };
-  el('anhV').onclick=()=>d.remove(); d.onclick=e=>{ if(e.target===d) d.remove(); };
+    if(ok){ d.remove(); kilitAc(); acildi(); if(sonra) sonra(); else yenile(); } };
+  el('anhV').onclick=()=>d.remove(); d.onclick=e=>{ if(e.target===d&&!kilit) d.remove(); };
   el('anhCW').onclick=()=>{ const u='mailto:'+encodeURIComponent(window.MASTERHU_EPOSTA||'')+'?subject='+encodeURIComponent('Masterhu lisans talebi')+'&body='+encodeURIComponent('Merhaba,\n\nMasterhu Premium için lisans kodu istiyorum.\n\nAd soyad / firma:\nTelefon:\n'); let w=null; try{ w=window.open(u,'_blank'); }catch(_){ } if(!w) location.href=u; };
   el('anhN').onclick=()=>{ const k=d.querySelector('.k'); if(!k) return; const eski=k.innerHTML, T=(b,s)=>'<div class="ns"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>'+b+'</b><small>'+s+'</small></div></div>';
     k.innerHTML='<div class="lgo"><div class="wmA">Master<i>hu</i></div>'+(d.querySelector('.cet')?d.querySelector('.cet').outerHTML:'')+'</div><h2>Premium\'da neler var?</h2><p>Premium üyelikle aşağıdaki özelliklerin tamamı kullanıma açılır.</p><div class="nl">'
@@ -76,14 +77,13 @@ function pencere(sonra){ if(el('anhY')) el('anhY').remove(); const d=document.cr
   bagla();
 }
 window.premiumAnahtarIsteY=pencere;
-window.anahtarCikisY=()=>{ LS.d(LSA); GECERLI=null; yenile(); };
-// --- bağlantıyla gelen lisans: ...#lisans=KOD ---
-(function(){ const m=(location.hash||'').match(/(?:^#|&)lisans=([\w-]+)/); if(!m) return;
-  /* iPhone ve iPad'de adres olduğu gibi kalır: Ana Ekrana eklenince lisans da birlikte gider */
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(!ios) try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
-  if(GECERLI&&lisOku().kod===lisDuz(m[1])) return;
-  dene(m[1],()=>{}).then(ok=>{ if(ok){ acildi(); yenile(); } else pencere(); }); })();
+window.anahtarCikisY=()=>{ LS.d(LSA); GECERLI=null; yenile(); kilitle(); };
+// --- eski bağlantılardaki kod kendiliğinden kullanılmaz; adresten silinir, kodu kişi yazar ---
+if(/(?:^#|&)lisans=/.test(location.hash||'')) try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
+// --- kilit: geçerli lisans yoksa program açılmaz, yalnız kod ekranı görünür ---
+function kilitle(){ if(GECERLI) return; document.documentElement.classList.add('mhK'); if(!el('anhY')||!el('anhY').dataset.kilit) pencere(null,true); }
+function kilitAc(){ document.documentElement.classList.remove('mhK'); }
+if(GECERLI) kilitAc(); else kilitle();
 // --- Premium'a götüren düğmeler: lisans yoksa önce lisans sor ---
 const KAPI='[data-girtur="premium"],#premBir,#premFirma,#prAcY';
 let gecis=false;

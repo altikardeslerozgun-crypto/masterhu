@@ -15,7 +15,7 @@ import json, re, sys, datetime, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from onizleme_kapat import kapat
-from duzeltmeler import duzelt
+from duzeltmeler import duzelt, SABIT_ALT_YOK
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
@@ -39,6 +39,8 @@ def main():
         sys.exit(__doc__)
     kaynak = pathlib.Path(sys.argv[1]).read_text(encoding="utf8")
     aciklama = sys.argv[2].strip()
+    if SABIT_ALT_YOK and "--deneme" not in sys.argv:
+        sys.exit("Sabitin alt profili eksik: bu hâli yayına konmaz. Denemek için --deneme ekleyin.")
     if not re.match(r"(?is)\s*<!doctype html>", kaynak):
         sys.exit("Kaynak bir HTML dosyası değil.")
 

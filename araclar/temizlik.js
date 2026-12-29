@@ -1,3 +1,5 @@
+/* Lisans denetlenene kadar programın hiçbir yeri görünmez ve kullanılamaz; kilidi lisans bölümü açar. */
+(function(){ var s=document.createElement('style'); s.textContent='html.mhK body>*:not(#anhY){display:none!important}html.mhK{background:#F3F1EC!important}'; document.head.appendChild(s); document.documentElement.classList.add('mhK'); })();
 /* Eski önizleme sürümünün açtığı örnek hesapları siler; kişinin kendi hesabına, projelerine ve tekliflerine dokunmaz. */
 (function(){ try{
   var on=/^onizleme(-[a-z]+)?@masterhu$/, L=localStorage, oku=function(k){ try{ return JSON.parse(L.getItem(k)); }catch(_){ return null; } };
