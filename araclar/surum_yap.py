@@ -15,6 +15,7 @@ import json, re, sys, datetime, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from onizleme_kapat import kapat
+from duzeltmeler import duzelt
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
@@ -42,7 +43,7 @@ def main():
         sys.exit("Kaynak bir HTML dosyası değil.")
 
     s, _ = blok_sil(kaynak, r'<script id="uyumJs">')
-    s = kapat(s)
+    s = duzelt(kapat(s))
     yerler = []
     for d in [r'<script type="application/json" id="lisana">', r'<script id="krpJs">', r'<script id="lisJsY">', r'<script id="anhJsY">']:
         s, y = blok_sil(s, d)
