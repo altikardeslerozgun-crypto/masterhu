@@ -6,3 +6,4 @@
 - Lisans bölümünü `araclar/lisans_modul.html` içinde düzenle, `index.html` içinde değil.
 - Lisans üreten gizli anahtar yalnız kullanıcının tarayıcısındaki Lisans Merkezi'nde durur. İsteme, depoya koyma. Sayacın `YONETICI` anahtarı da depoya girmez.
 - Lisans kimliği (`masterhu-lisans`, `MASTERHU-LISANS-1`) programda, Lisans Merkezi'nde ve sayaçta aynıdır; birini değiştiren üçünü de değiştirir.
+- Claude'daki Masterhu sayfaları önizlemedir: tek dokunuşla örnek hesap açar. Yayına yalnız `surum_yap.py` çıktısı konur; betik önizlemeyi `araclar/onizleme_kapat.py` ile kapatır, kapatamazsa durur. O zaman betiği düzelt, denetimi atlama.

@@ -13,6 +13,9 @@ Betik şunları yapar:
 """
 import json, re, sys, datetime, pathlib
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from onizleme_kapat import kapat
+
 KOK = pathlib.Path(__file__).resolve().parent.parent
 AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
 
@@ -39,6 +42,7 @@ def main():
         sys.exit("Kaynak bir HTML dosyası değil.")
 
     s, _ = blok_sil(kaynak, r'<script id="uyumJs">')
+    s = kapat(s)
     yerler = []
     for d in [r'<script type="application/json" id="lisana">', r'<script id="krpJs">', r'<script id="lisJsY">', r'<script id="anhJsY">']:
         s, y = blok_sil(s, d)
@@ -63,7 +67,7 @@ def main():
     ek = ('<script type="application/json" id="lisana"></script>\n'
           '<script id="krpJs">' + krp + '</script>\n' + modul.strip() + "\n")
     s = s[:ek_yer] + ek + s[ek_yer:]
-    s = re.sub(r"<title>[^<]*</title>", lambda _: "<title>Masterhu</title>" + ('<script id="uyumJs">' + (KOK / "araclar" / "uyum.js").read_text(encoding="utf8").strip() + "</script>"), s, count=1)
+    s = re.sub(r"<title>[^<]*</title>", lambda _: "<title>Masterhu</title>" + ('<script id="uyumJs">' + (KOK / "araclar" / "uyum.js").read_text(encoding="utf8").strip() + "\n" + (KOK / "araclar" / "temizlik.js").read_text(encoding="utf8").strip() + "</script>"), s, count=1)
 
     (KOK / "Masterhu.html").write_text(s, encoding="utf8")
 
