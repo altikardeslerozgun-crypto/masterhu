@@ -1,14 +1,14 @@
 """GoTrack düzeltmeleri. surum_yap.py her sürümde çağırır; düzeltilmiş dosyada bir şey yapmaz.
 
-Cam kuralı:
-  - Cam kanala değmez, her kenarda 2 mm boşluk: eni ve boyu kanaldan 4'er mm küçük.
-  - Sabit camın boyu kayar camın boyuyla aynı.
-Kanal dibi gerçek kesitten (kVL, kVR, kH): dikmede 13,08, alt yatayda 13,16, üst yatayda 15,0 mm.
-  en  = kanat eni  - 2 x (13,08 + 2) = kanat eni  - 30,16
-  boy = kanat boyu - (13,16 + 2) - (15,0 + 2) = kanat boyu - 32,16
+Kaynak: GoTrack_Olcu_Kurallari.md (29 Aralık 2026). P = kanat eni, H = yerden ray üstüne.
+  cam (sabit = kayar)  P - 30,2 x H - 105,6      sabit dikey H - 59,5     kayar dikey H - 75,5
+  yatay, sabit alt, alt kapak  P - 52,2          duvar U ve sabit dikey kapağı H - 59,5
+  kayar dikey kapağı H - 75,5                    orta kapama = iki sabitin arası - 1
+Orta kapamada aralık ray boyundan (en - 0,9) alınır; denetim örneği (1564,6) yalnız böyle tutuyor.
+Üst yatay profil alttakinin aynasıdır; cam altta ve üstte ancak böyle 2'şer mm boşlukla oturur.
 
-SABIT_ALT_YOK: sabitin gerçek alt profili programda yok. Kesiti gelene kadar yeri turuncu kutuyla
-işaretlenir ve surum_yap.py bu hâli yayına hazırlamaz (--deneme gerekir).
+SABIT_ALT_YOK: sabitin alt profilinin (43 x 42) kesit noktaları gelmedi. Gelene kadar yeri turuncu
+kutuyla işaretlenir ve surum_yap.py bu hâli yayına hazırlamaz (--deneme gerekir).
 """
 import base64, gzip, re, sys
 
@@ -17,13 +17,23 @@ SABIT_ALT_YOK = True
 # hem hesapta hem büyük 3B'de geçen yerler
 ORTAK = [
  ("glassWDed: 24.2, glassHDed: 9.06, glassX: 11.1, glassT: 9.23,",
-  "glassWDed: 30.16, glassHDed: 32.16, glassX: 15.08, glassT: 8, glassY: 18.1, glassZ: 15.16, // cam her kenarda kanaldan 2 mm geride"),
+  "glassWDed: 30.2, glassHDed: 30.1, glassX: 15.1, glassT: 8, glassY: 18.1, glassZ: 15.05, sAltH: 42, // cam her kenarda kanaldan 2 mm geride"),
+ ("topOff: 70, ", "topOff: 59.5, "),
+ ("kGap: 15, ", "kGap: 16, "),
+ ("(inner===2?K.stripAdd:0.6*inner);", "(inner===2?-K.railDed-1:0.6*inner); // iki sabitin arası - 1 mm"),
+ ("strips.push({x:a-(a>0.5?0.6:0), len:L});", "strips.push({x:inner===2?a+(K.railDed+1)/2:a-(a>0.5?0.6:0), len:L});"),
+ ("add(6,'Kanat yatay profili','43,0 × 26,1','kH',L.P-K.hLenDed,2);",
+  "add(6,'Kanat yatay profili','43,0 × 26,1','kH',L.P-K.hLenDed,p.kind==='sabit'?1:2);\n    if(p.kind==='sabit'){ add(20,'Sabit alt profil','43 × 42',null,L.P-K.hLenDed,1); add(21,'Sabit alt profil kapağı','geçme',null,L.P-K.hLenDed,1); add(22,'Duvar U profili','',null,V,1); }\n    add(23,'Dikey profil kapağı','',null,V,p.kind==='sabit'?1:2);"),
  ("h:Math.round((V-K.glassHDed)*10)/10});",
   "h:Math.round((V-K.glassHDed-(p.kind==='sabit'&&Hk===Hs?K.kGap:0))*10)/10}); // sabit ve kayar cam aynı boyda"),
 ]
 BUYUK = ORTAK + [
+ ("len:Math.round((V-K.citaVDed)*10)/10}));", "len:Math.round((V-K.citaVDed-(p.kind==='sabit'?K.sAltH-K.hH:0))*10)/10}));"),
+ ("if(h<z0+K.hH || h+20>z0+V-K.hH) return;", "if(h<z0+(p.kind==='sabit'?K.sAltH:K.hH) || h+20>z0+V-K.hH) return;"),
  ("g.add(mesh(profGeo('kH',hl,'x'),frameMat,26.1,0.5,0.1)); g.add(mesh(profGeo('kH',hl,'x'),frameMat,26.1,0.5,V-K.hH));",
-  "const esit=!k&&INP.Hk===INP.Hs?K.kGap:0; if(k) g.add(mesh(profGeo('kH',hl,'x'),frameMat,26.1,0.5,0.1)); else g.add(box(hl,43,K.glassZ+esit-2,new THREE.MeshStandardMaterial({color:0xF07033}),26.1,0.5,0)); /* sabitin alt profili: kesiti bekleniyor */ g.add(mesh(profGeo('kH',hl,'x'),frameMat,26.1,0.5,V-K.hH));"),
+  "const esit=!k&&INP.Hk===INP.Hs?K.kGap:0; if(k) g.add(mesh(profGeo('kH',hl,'x'),frameMat,26.1,0.5,0)); else g.add(box(hl,43,K.sAltH,new THREE.MeshStandardMaterial({color:0xF07033}),26.1,0.5,0)); /* sabitin alt profili: kesiti bekleniyor */ const ust=mesh(profGeo('kH',hl,'x'),frameMat,26.1,0.5,V); ust.scale.z=-1; g.add(ust); /* üst profil alttakinin aynası */"),
+ ("cl.v.forEach(v=>wrap.add(box(20,10,v.len,frameMat,v.lx,cy,K.hH)));", "cl.v.forEach(v=>wrap.add(box(20,10,v.len,frameMat,v.lx,cy,p.kind==='sabit'?K.sAltH:K.hH)));"),
+ ("6:secArea('kH'),8:200,9:200};", "6:secArea('kH'),8:200,9:200,20:320.8}; // 21, 22, 23: kesiti gelince alanı da girilecek"),
  ("box(P-K.glassWDed,K.glassT,V-K.glassHDed,glassMat,K.glassX,17.3,0)",
   "box(P-K.glassWDed,K.glassT,V-K.glassHDed-esit,glassMat,K.glassX,K.glassY,K.glassZ+esit)"),
  ("const yF=17.3+K.glassT, yB=17.3;", "const yF=K.glassY+K.glassT, yB=K.glassY;"),
@@ -39,7 +49,7 @@ KUCUK = ORTAK + [
  ("g.add(kutu(s.len,p.h,60,AL(),0,p.z,Math.min(zOut(-10),zOut(50))));",
   "const y0=p.y0==null?-10:p.y0, dr=p.d||60; g.add(kutu(p.len||s.len,p.h,dr,AL(),p.x||0,p.z,Math.min(zOut(y0),zOut(y0+dr))));"),
  ("pg.add(kutu(p.w,p.h,8,CAM(),0,p.z,z0));",
-  "{ const cx=p.cerceve?15.08:0, ca=p.cerceve?15.16+(p.camAlt||0):0, cu=p.cerceve?17:0; pg.add(kutu(p.w-2*cx,p.h-ca-cu,8,CAM(),cx,p.z+ca,z0)); }"),
+  "{ const cx=p.cerceve?15.1:0, ca=p.cerceve?15.05+(p.camAlt||0):0, cu=p.cerceve?15.05:0; pg.add(kutu(p.w-2*cx,p.h-ca-cu,8,CAM(),cx,p.z+ca,z0)); }"),
  # iki kayarı çapraz olan tipte düğme yalnız birini açar; öteki elle kaydırılır
  ("pg.userData.ayar=v=>{ pg.position.x=p.x+p.ac*v; }; kays.push(pg);",
   "pg.userData.ayar=v=>{ pg.position.x=p.x+p.ac*v; }; pg.userData.elle=!!p.elle; kays.push(pg);"),
